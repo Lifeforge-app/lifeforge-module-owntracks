@@ -12,7 +12,8 @@ import {
   SliderInput,
   Stack,
   WithQuery,
-  toast
+  toast,
+  useModalStore
 } from '@lifeforge/ui'
 
 import { forgeAPI } from '@/manifest'
@@ -20,6 +21,7 @@ import { forgeAPI } from '@/manifest'
 import OSMMap from './components/OSMMap'
 import TelemetryWidget from './components/TelemetryWidget'
 import { MapPageProvider, useMapPageContext } from './contexts/MapPageProvider'
+import TimelapseExportModal from './modals/TimelapseExportModal'
 
 function LocationsMapContent() {
   const {
@@ -30,9 +32,12 @@ function LocationsMapContent() {
     minTst,
     maxTst,
     locations,
-    locationsQuery
+    locationsQuery,
+    recordFirstTst,
+    recordLastTst
   } = useMapPageContext()
 
+  const { open } = useModalStore()
   const [downloading, setDownloading] = useState(false)
 
   async function handleDownloadImage() {
@@ -75,13 +80,34 @@ function LocationsMapContent() {
               shouldCloseMenuOnClick={false}
               onClick={handleDownloadImage}
             />
+            <ContextMenuItem
+              icon="tabler:movie"
+              label="exportTimelapse"
+              onClick={() =>
+                open(TimelapseExportModal, {
+                  defaultDate: date,
+                  firstTst: recordFirstTst,
+                  lastTst: recordLastTst
+                })
+              }
+            />
           </ContextMenu>
         }
       />
       <Box mb="md">
         <DateInput
+          endDate={
+            recordLastTst
+              ? dayjs.unix(recordLastTst).startOf('day').toDate()
+              : undefined
+          }
           icon="tabler:calendar"
           label="date"
+          startDate={
+            recordFirstTst
+              ? dayjs.unix(recordFirstTst).startOf('day').toDate()
+              : undefined
+          }
           value={dayjs(date).toDate()}
           onChange={(newDate: Date | null) => {
             updateFilter(

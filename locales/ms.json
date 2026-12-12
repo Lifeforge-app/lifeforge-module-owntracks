@@ -13,10 +13,16 @@
   },
   "inputs": {
     "date": "Tarikh",
-    "time": "Masa"
+    "time": "Masa",
+    "start": "Mula",
+    "end": "Tamat",
+    "accentColor": "Warna aksen",
+    "darkTheme": "Tema gelap",
+    "mapProvider": "Penyedia peta"
   },
   "buttons": {
-    "downloadImage": "Muat Turun Imej"
+    "downloadImage": "Muat Turun Imej",
+    "exportTimelapse": "Eksport Timelapse"
   },
   "widgets": {
     "route": {
@@ -52,5 +58,23 @@
       "title": "Tiada Rekod Ditemui",
       "description": "Tiada rekod lokasi ditemui untuk tarikh yang dipilih."
     }
+  },
+  "timelapse": {
+    "title": "Eksport Timelapse",
+    "estimated": "Anggaran tempoh",
+    "rendering": "Menjana video",
+    "hint": "Video dijana di pelayan. Julat panjang mungkin mengambil beberapa minit.",
+    "generate": "Jana Video",
+    "invalidRange": "Masa tamat mesti selepas masa mula.",
+    "error": "Gagal menjana video timelapse.",
+    "success": "Video timelapse dimuat turun.",
+    "providers": {
+      "openfreemap": "OpenFreeMap",
+      "google": "Google Maps",
+      "googleSatellite": "Satelit Google"
+    },
+    "backgroundHint": "Anda boleh menutup tetingkap ini. Penjanaan diteruskan di latar belakang.",
+    "download": "Muat Turun Video",
+    "readyToDownload": "Video sedia"
   }
 }

@@ -4,6 +4,7 @@ import { createContext, useContext, useMemo, useState } from 'react'
 import { type InferOutput } from '@lifeforge/api'
 
 import useFilter from '@/hooks/useFilter'
+import useTimelapseJob from '@/hooks/useTimelapseJob'
 import { forgeAPI } from '@/manifest'
 
 type LocationRecord = InferOutput<typeof forgeAPI.locations.list>[number]
@@ -19,11 +20,14 @@ interface IMapPageData {
   locations: LocationRecord[]
   currentLocation: LocationRecord | null
   locationsQuery: UseQueryResult<LocationRecord[]>
+  recordFirstTst: number
+  recordLastTst: number
 }
 
 export const MapPageContext = createContext<IMapPageData | undefined>(undefined)
 
 export function MapPageProvider({ children }: { children: React.ReactNode }) {
+  useTimelapseJob()
   const { date, updateFilter } = useFilter()
   const [selectedTime, setSelectedTime] = useState(0)
 
@@ -34,6 +38,13 @@ export function MapPageProvider({ children }: { children: React.ReactNode }) {
       })
       .queryOptions({ enabled: !!date, refetchInterval: 30000 })
   )
+
+  const rangeQuery = useQuery(
+    forgeAPI.locations.range.queryOptions({ refetchInterval: 30000 })
+  )
+
+  const recordFirstTst = rangeQuery.data?.first ?? 0
+  const recordLastTst = rangeQuery.data?.last ?? 0
 
   const locations = locationsQuery.data ?? []
 
@@ -68,7 +79,9 @@ export function MapPageProvider({ children }: { children: React.ReactNode }) {
       maxTst,
       locations,
       currentLocation,
-      locationsQuery
+      locationsQuery,
+      recordFirstTst,
+      recordLastTst
     }),
     [
       date,
@@ -79,7 +92,9 @@ export function MapPageProvider({ children }: { children: React.ReactNode }) {
       maxTst,
       locations,
       currentLocation,
-      locationsQuery
+      locationsQuery,
+      recordFirstTst,
+      recordLastTst
     ]
   )
 

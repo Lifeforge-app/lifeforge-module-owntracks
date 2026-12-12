@@ -32,6 +32,10 @@
       "tracestrack": {
         "usage": "To display Tracestrack topographic map tiles (falls back to standard OSM tiles)",
         "required": false
+      },
+      "gcloud": {
+        "usage": "To render timelapse videos with Google Maps tiles (requires the Google Map Tiles API to be enabled)",
+        "required": false
       }
     }
   },

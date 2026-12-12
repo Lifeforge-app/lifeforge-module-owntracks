@@ -1,4 +1,4 @@
-import { and, asc, gte, lte } from 'drizzle-orm'
+import { and, asc, gte, lte, max, min } from 'drizzle-orm'
 import { createSelectSchema } from 'drizzle-orm/zod'
 import dayjs from 'dayjs'
 import puppeteer from 'puppeteer-core'
@@ -63,6 +63,30 @@ export const list = forge
     return response.ok(rows)
   })
 
+export const range = forge
+  .query({
+    description: 'Get the earliest and latest recorded location timestamps',
+    output: {
+      OK: z.object({
+        first: z.number(),
+        last: z.number()
+      })
+    }
+  })
+  .callback(async ({ db, response }) => {
+    const [row] = await db
+      .select({
+        first: min(owntracksLocations.tst),
+        last: max(owntracksLocations.tst)
+      })
+      .from(owntracksLocations)
+
+    return response.ok({
+      first: row?.first ?? 0,
+      last: row?.last ?? 0
+    })
+  })
+
 export const image = forge
   .query({
     encrypted: false,
@@ -114,7 +138,7 @@ export const image = forge
     await page.evaluate(async () => {
       await document.fonts.ready
 
-      if (typeof customElements !== 'undefined' && customElements.whenDefined) {
+      if (typeof customElements !== 'undefined') {
         await customElements.whenDefined('iconify-icon').catch(() => {})
       }
       await new Promise(resolve => setTimeout(resolve, 600))

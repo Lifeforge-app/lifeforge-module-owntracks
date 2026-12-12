@@ -13,10 +13,16 @@
   },
   "inputs": {
     "date": "日期",
-    "time": "時間"
+    "time": "時間",
+    "start": "開始",
+    "end": "結束",
+    "accentColor": "強調色",
+    "darkTheme": "深色主題",
+    "mapProvider": "地圖提供商"
   },
   "buttons": {
-    "downloadImage": "下載圖片"
+    "downloadImage": "下載圖片",
+    "exportTimelapse": "匯出延時影片"
   },
   "widgets": {
     "route": {
@@ -52,5 +58,23 @@
       "title": "未找到記錄",
       "description": "所選日期沒有找到任何位置記錄。"
     }
+  },
+  "timelapse": {
+    "title": "匯出延時影片",
+    "estimated": "預計時長",
+    "rendering": "正在渲染影片",
+    "hint": "影片將在伺服器上渲染。較長的時間範圍可能需要幾分鐘。",
+    "generate": "產生影片",
+    "invalidRange": "結束時間必須晚於開始時間。",
+    "error": "產生延時影片失敗。",
+    "success": "延時影片已下載。",
+    "providers": {
+      "openfreemap": "OpenFreeMap",
+      "google": "Google 地圖",
+      "googleSatellite": "Google 衛星"
+    },
+    "backgroundHint": "您可以關閉此視窗。渲染將在背景繼續。",
+    "download": "下載影片",
+    "readyToDownload": "影片已就緒"
   }
 }

@@ -40,9 +40,28 @@ export interface Contract {
   locations: {
     image: EndpointLocationsImage;
     list: EndpointLocationsList;
+    range: EndpointLocationsRange;
     track: EndpointLocationsTrack;
   };
+  timelapse: {
+    googleTilesAvailable: EndpointTimelapseGoogleTilesAvailable;
+    result: EndpointTimelapseResult;
+    start: EndpointTimelapseStart;
+    status: EndpointTimelapseStatus;
+  };
 }
+export interface EndpointTimelapseGoogleTilesAvailable {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointTimelapseGoogleTilesAvailable_OutputOK;
+  };
+  media: null;
+}
+export type EndpointTimelapseGoogleTilesAvailable_OutputOK = {
+  available: boolean;
+  satelliteAvailable: boolean;
+};
 export interface EndpointLocationsImage {
   method: "get";
   input: {
@@ -66,6 +85,63 @@ export interface EndpointLocationsList {
 }
 export interface EndpointLocationsList_InputQuery {
   date: string;
+}
+export interface EndpointLocationsRange {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointLocationsRange_OutputOK;
+  };
+  media: null;
+}
+export type EndpointLocationsRange_OutputOK = {
+  first: number;
+  last: number;
+};
+export interface EndpointTimelapseStatus {
+  method: "get";
+  input: {
+    query?: EndpointTimelapseStatus_InputQuery;
+  };
+  output: {
+    OK: EndpointTimelapseStatus_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointTimelapseStatus_InputQuery {
+  jobId: string;
+}
+export type EndpointTimelapseStatus_OutputOK = {
+  status: "running" | "completed" | "failed";
+  progress: number;
+  error?: string;
+};
+export interface EndpointTimelapseResult {
+  method: "get";
+  input: {
+    query?: EndpointTimelapseResult_InputQuery;
+  };
+  output: any;
+  media: null;
+}
+export interface EndpointTimelapseResult_InputQuery {
+  jobId: string;
+}
+export interface EndpointTimelapseStart {
+  method: "post";
+  input: {
+    body?: EndpointTimelapseStart_InputBody;
+  };
+  output: any;
+  media: null;
+}
+export interface EndpointTimelapseStart_InputBody {
+  from: string;
+  to: string;
+  jobId: string;
+  provider?: "openfreemap" | "google" | "google-satellite";
+  theme?: "light" | "dark";
+  color?: string;
 }
 export interface EndpointLocationsTrack {
   method: "post";

@@ -13,10 +13,16 @@
   },
   "inputs": {
     "date": "Date",
-    "time": "Time"
+    "time": "Time",
+    "start": "Start",
+    "end": "End",
+    "accentColor": "Accent color",
+    "darkTheme": "Dark theme",
+    "mapProvider": "Map provider"
   },
   "buttons": {
-    "downloadImage": "Download Image"
+    "downloadImage": "Download Image",
+    "exportTimelapse": "Export Timelapse"
   },
   "widgets": {
     "route": {
@@ -52,5 +58,23 @@
       "title": "No Records Found",
       "description": "No location records found for the selected date."
     }
+  },
+  "timelapse": {
+    "title": "Export Timelapse",
+    "estimated": "Estimated length",
+    "rendering": "Rendering video",
+    "hint": "The video is rendered on the server. Long ranges can take a few minutes.",
+    "generate": "Generate Video",
+    "invalidRange": "The end time must be after the start time.",
+    "error": "Failed to generate the timelapse video.",
+    "success": "Timelapse video downloaded.",
+    "providers": {
+      "openfreemap": "OpenFreeMap",
+      "google": "Google Maps",
+      "googleSatellite": "Google Satellite"
+    },
+    "backgroundHint": "You can close this window. Rendering continues in the background.",
+    "download": "Download Video",
+    "readyToDownload": "Video ready"
   }
 }
