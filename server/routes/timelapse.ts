@@ -358,7 +358,7 @@ export const start = forge
     },
     output: 'custom'
   })
-  .callback(async ({ db, body, res, io, core }) => {
+  .callback(async ({ db, body, res, socket, core }) => {
     const from = dayjs(body.from)
     const to = dayjs(body.to)
 
@@ -405,7 +405,7 @@ export const start = forge
     const theme = body.theme ?? 'light'
     const accent = body.color ?? '#2563eb'
 
-    const taskId = core.tasks.add(io, {
+    const taskId = core.tasks.add(socket.internal, {
       module: 'owntracks',
       description: 'Rendering timelapse video',
       status: 'running',
@@ -434,7 +434,7 @@ export const start = forge
       provider,
       theme,
       accent,
-      io,
+      io: socket.internal,
       core
     })
 
