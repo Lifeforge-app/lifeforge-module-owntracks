@@ -184,9 +184,7 @@ function TimelapseExportModal({
         startedAt: Date.now()
       })
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : t('timelapse.error')
-      )
+      toast.error(error instanceof Error ? error.message : t('timelapse.error'))
     } finally {
       setStarting(false)
     }
@@ -222,9 +220,7 @@ function TimelapseExportModal({
       toast.success(t('timelapse.success'))
       clearTimelapseJob()
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : t('timelapse.error')
-      )
+      toast.error(error instanceof Error ? error.message : t('timelapse.error'))
 
       if (error instanceof APIError && error.status === 404) {
         clearTimelapseJob()
@@ -237,7 +233,7 @@ function TimelapseExportModal({
   const isBusy = !!job || starting
 
   return (
-    <Box minWidth={{ base: '90vw', sm: '480px' }}>
+    <Box minWidth="40vw">
       <ModalHeader icon="tabler:movie" title="timelapse" onClose={onClose} />
       <Stack gap="md">
         <DateField
