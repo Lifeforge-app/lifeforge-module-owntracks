@@ -338,7 +338,6 @@ export const googleTilesAvailable = forge
 
 export const start = forge
   .mutation({
-    encrypted: false,
     description:
       'Start a background timelapse render job and return immediately with 202',
     input: {
@@ -473,7 +472,6 @@ export const status = forge
 
 export const result = forge
   .query({
-    encrypted: false,
     isDownloadable: true,
     description: 'Download the rendered timelapse video for a completed job',
     input: {

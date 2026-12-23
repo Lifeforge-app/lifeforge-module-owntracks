@@ -89,7 +89,6 @@ export const range = forge
 
 export const image = forge
   .query({
-    encrypted: false,
     isDownloadable: true,
     noAuth: true,
     description:
@@ -163,7 +162,6 @@ export const image = forge
 
 export const track = forge
   .mutation({
-    encrypted: false,
     noAuth: true,
     description:
       'Receive an OwnTracks message. Location updates are recorded; all other message types are acknowledged and discarded.',
